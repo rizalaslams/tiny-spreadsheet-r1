@@ -102,11 +102,12 @@ const sheet = (cs) => {
       if (n[0] === 'f') {
         const g = at.get(K(n[1], n[2]));
         if (g !== undefined && g.f) o.add(g);
-      } else if (n[0] === 'g') for (const g of forms) if (g.c >= n[1] && g.c <= n[3] && g.r >= n[2] && g.r <= n[4]) o.add(g);
-      else if (n[0] === 'b') {
+      } else if (n[0] === 'g') {
+        for (const g of forms) if (g.c >= n[1] && g.c <= n[3] && g.r >= n[2] && g.r <= n[4]) o.add(g);
+      } else if (n[0] === 'b') {
         w(n[2]);
         w(n[3]);
-      } else if (n[0] === 'n' || n[0] === 'p') w(n[2]);
+      } else if (n[0] === 'n' || n[0] === 'p') w(n[0] === 'n' ? n[2] : n[1]);
       else if (n[0] === 'u') for (const a of n[2]) w(a);
     };
     w(f.a = parse(f.s.slice(1)));
@@ -147,6 +148,7 @@ const sheet = (cs) => {
     if (typeof v === 'number') return v;
     if (v === null) return 0;
     if (isE(v)) return v;
+    if (typeof v === 'boolean') return v ? 1 : 0;
     const m = NUMRE.exec(v);
     return m === null ? E('#VALUE!') : m[2] ? +m[1] / 100 : +m[1];
   };
@@ -179,7 +181,7 @@ const sheet = (cs) => {
     const x = +a, y = +b;
     return x < y ? -1 : x > y ? 1 : 0;
   };
-  const rect = (n) => n[0] === 'g' ? n : n[0] === 'f' ? [n[1], n[2], n[1], n[2]] : null;
+  const rect = (n) => n[0] === 'g' ? n.slice(1) : n[0] === 'f' ? [n[1], n[2], n[1], n[2]] : null;
   const grid = (q) => {
     const o = [];
     for (let r = q[1]; r <= q[3]; r++) for (let c = q[0]; c <= q[2]; c++) o.push(val(c, r));
